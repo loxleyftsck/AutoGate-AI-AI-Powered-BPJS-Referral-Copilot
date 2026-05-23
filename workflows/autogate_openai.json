@@ -1,0 +1,2841 @@
+{
+  "id": "autogate-ai-referral-copilot-v1",
+  "data": {
+    "nodes": [
+      {
+        "id": "note-layer-input",
+        "type": "noteNode",
+        "position": {
+          "x": -50,
+          "y": 50
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[LAYER 1] INPUT\nDoctor referral notes entry point",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-layer-input"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 300,
+          "height": 80
+        }
+      },
+      {
+        "id": "note-layer-extraction",
+        "type": "noteNode",
+        "position": {
+          "x": 550,
+          "y": 50
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[LAYER 2] STRUCTURED EXTRACTION\nRaw text -> Structured JSON (usia, diagnosis, komplikasi...)",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-layer-extraction"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 380,
+          "height": 80
+        }
+      },
+      {
+        "id": "note-layer-validation",
+        "type": "noteNode",
+        "position": {
+          "x": 1650,
+          "y": 50
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[LAYER 4+5] POLICY MATCHING & TOOLGUARD ENFORCEMENT\nTACC validation + deterministic BLOCK/VALID/MANUAL_REVIEW",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-layer-validation"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 430,
+          "height": 80
+        }
+      },
+      {
+        "id": "note-layer-risk",
+        "type": "noteNode",
+        "position": {
+          "x": 2750,
+          "y": 50
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[LAYER 6] RISK SCORING & EXPLAINABILITY\nRRNS risk score, fraud probability, TACC completeness",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-layer-risk"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 400,
+          "height": 80
+        }
+      },
+      {
+        "id": "note-layer-output",
+        "type": "noteNode",
+        "position": {
+          "x": 3850,
+          "y": 50
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[LAYER 7] FINAL OUTPUT\nDeterministic decision + audit-ready report",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-layer-output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 350,
+          "height": 80
+        }
+      },
+      {
+        "id": "note-disclaimer",
+        "type": "noteNode",
+        "position": {
+          "x": 1650,
+          "y": 1150
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[DISCLAIMER]\nAutoGate AI is NOT a diagnostic tool.\nIt acts ONLY as a policy validator and compliance auditor.\nAll medical decisions remain with the attending physician.",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-disclaimer"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 400,
+          "height": 100
+        }
+      },
+      {
+        "id": "TextInput-ReferralInput",
+        "type": "genericNode",
+        "position": {
+          "x": 0,
+          "y": 200
+        },
+        "data": {
+          "id": "TextInput-ReferralInput",
+          "type": "TextInput",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "Masukkan catatan rujukan dokter...",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "Pasien Ny. Siti Aminah, usia 67 tahun, datang ke Puskesmas Sehat Sentosa dengan keluhan sesak napas yang memberat sejak 3 hari terakhir disertai bengkak pada kedua kaki. Pasien memiliki riwayat Diabetes Mellitus tipe 2 sejak 10 tahun dengan kontrol gula darah buruk, serta Hipertensi grade II yang tidak terkontrol. Pada pemeriksaan didapatkan: TD 180/110 mmHg, Nadi 110x/menit ireguler, RR 28x/menit, SpO2 91%, GDS 385 mg/dL, ronki basah halus di kedua basal paru, edema pitting kedua tungkai bawah.\n\nTindakan yang sudah dilakukan di FKTP:\n- Pemasangan O2 nasal kanul 3 lpm\n- Injeksi Furosemide 20mg IV\n- Captopril 25mg sublingual\n- Insulin rapid acting 10 IU subkutan\n- EKG: atrial fibrilasi rapid ventricular response\n- Monitoring vital sign selama 2 jam, kondisi tidak membaik\n\nDiagnosis kerja: Congestive Heart Failure (CHF) ec Hypertensive Heart Disease (HHD) NYHA III-IV + Diabetes Mellitus Tipe 2 tidak terkontrol + Atrial Fibrilasi Rapid Ventricular Response.\n\nPasien dirujuk ke RSUD dr. Soetomo untuk tatalaksana gagal jantung akut dengan komorbiditas multipel yang memerlukan echocardiografi, pemeriksaan BNP/pro-BNP, konsultasi Sp.JP dan Sp.PD-KEMD, serta kemungkinan rawat inap ICU/ICCU. Tindakan di FKTP sudah maksimal dan kondisi pasien tidak membaik setelah penanganan awal.",
+                "name": "input_value",
+                "display_name": "Text",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "Catatan rujukan dokter dari FKTP",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.io.text import TextComponent\nfrom langflow.io import MultilineInput, Output\nfrom langflow.schema.message import Message\n\n\nclass TextInputComponent(TextComponent):\n    display_name = \"Text Input\"\n    description = \"Get text inputs from the Playground.\"\n    icon = \"type\"\n    name = \"TextInput\"\n\n    inputs = [\n        MultilineInput(\n            name=\"input_value\",\n            display_name=\"Text\",\n            value=\"\",\n            info=\"Text to be passed as input.\",\n        ),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text\", method=\"text_response\"),\n    ]\n\n    def text_response(self) -> Message:\n        message = Message(text=self.input_value)\n        self.status = self.input_value\n        return message\n"
+              }
+            },
+            "description": "Input catatan rujukan dokter dari FKTP",
+            "display_name": "Catatan Rujukan Dokter",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "type",
+            "key": "TextInput",
+            "category": "inputs",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.inputs.text.TextInputComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 300
+        }
+      },
+      {
+        "id": "Prompt-DataExtraction",
+        "type": "genericNode",
+        "position": {
+          "x": 600,
+          "y": 200
+        },
+        "data": {
+          "id": "Prompt-DataExtraction",
+          "type": "Prompt",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "template": {
+                "type": "prompt",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "Anda adalah mesin ekstraksi data medis AutoGate AI. Anda HANYA mengekstrak data yang ditulis dokter.\n\nCATATAN RUJUKAN DOKTER:\n{referral_text}\n\nEkstrak ke format JSON. JANGAN mengubah istilah medis - gunakan istilah PERSIS seperti yang ditulis dokter.\n\n{{\n  \"usia\": \"[angka]\",\n  \"diagnosis_utama\": \"[salin persis dari catatan dokter]\",\n  \"diagnosis_sekunder\": \"[salin persis, pisahkan dengan koma]\",\n  \"komplikasi\": \"[semua komplikasi yang ditemukan]\",\n  \"komorbiditas\": \"[semua penyakit penyerta aktif]\",\n  \"jumlah_penyakit_aktif\": \"[hitung jumlah penyakit]\",\n  \"tanda_vital\": \"[TD, Nadi, RR, SpO2, GDS - tulis semua angka]\",\n  \"tindakan_di_fktp\": \"[daftar SEMUA tindakan satu per satu]\",\n  \"hasil_penunjang\": \"[hasil EKG/lab/rontgen]\",\n  \"kondisi_membaik\": \"[YA/TIDAK]\",\n  \"alasan_rujukan\": \"[alasan dokter merujuk]\",\n  \"rs_tujuan\": \"[nama RS]\",\n  \"fktp_asal\": \"[nama Puskesmas]\",\n  \"tingkat_urgensi\": \"[EMERGENSI/URGENT/ELEKTIF]\"\n}}\n\nOutput HANYA JSON valid.",
+                "name": "template",
+                "display_name": "Template",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "PromptInput"
+              },
+              "referral_text": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "referral_text",
+                "display_name": "referral_text",
+                "advanced": false,
+                "input_types": [
+                  "Message",
+                  "Text"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.prompts.api_utils import process_prompt_template\nfrom langflow.custom.custom_component.component import Component\nfrom langflow.inputs.inputs import DefaultPromptField\nfrom langflow.io import Output, PromptInput\nfrom langflow.schema.message import Message\nfrom langflow.template.utils import update_template_values\n\n\nclass PromptComponent(Component):\n    display_name = \"Prompt\"\n    description = \"Create a prompt template with dynamic variables.\"\n    icon = \"prompts\"\n    name = \"Prompt\"\n\n    inputs = [\n        PromptInput(name=\"template\", display_name=\"Template\"),\n    ]\n    outputs = [\n        Output(display_name=\"Prompt Message\", name=\"prompt\", method=\"build_prompt\"),\n    ]\n\n    async def build_prompt(self) -> Message:\n        prompt = await Message.create(text=self.template)\n        self.status = prompt.text\n        return prompt\n"
+              }
+            },
+            "description": "Prompt untuk mengekstrak data terstruktur dari catatan rujukan",
+            "display_name": "Prompt Ekstraksi Data",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {
+              "template": [
+                "referral_text"
+              ]
+            },
+            "edited": false,
+            "field_order": [
+              "template",
+              "referral_text"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Prompt Message",
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "prompts",
+            "key": "Prompt",
+            "category": "prompts",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.prompts.prompt.PromptComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "prompt"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 500
+        }
+      },
+      {
+        "id": "OpenAIModel-ExtractionLLM",
+        "type": "genericNode",
+        "position": {
+          "x": 1200,
+          "y": 200
+        },
+        "data": {
+          "id": "OpenAIModel-ExtractionLLM",
+          "type": "OpenAIModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "Anda adalah mesin ekstraksi data medis. Tugas Anda HANYA mengekstrak data dari catatan dokter ke format JSON.\n\nATURAN:\n- Salin istilah medis PERSIS seperti ditulis dokter\n- JANGAN mengubah, menerjemahkan, atau menginterpretasi istilah medis\n- Usia HARUS diekstrak sebagai angka (contoh: \"67\")\n- Tingkat urgensi: jika SpO2 < 95% atau TD > 180 atau perlu ICU -> EMERGENSI\n- Jika informasi ada di catatan, WAJIB diisi. Jangan tulis \"TIDAK ADA INFORMASI\" jika data tersedia.",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "gpt-4o-mini",
+                "name": "model_name",
+                "display_name": "Model Name",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The name of the OpenAI model to use.",
+                "options": [
+                  "gpt-4o",
+                  "gpt-4o-mini",
+                  "gpt-4-turbo",
+                  "gpt-3.5-turbo"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "openai_api_key": {
+                "type": "str",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "openai_api_key",
+                "display_name": "OpenAI API Key",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The OpenAI API Key.",
+                "password": true,
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "SecretStrInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "max_tokens": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 2000,
+                "name": "max_tokens",
+                "display_name": "Max Tokens",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "seed": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 42,
+                "name": "seed",
+                "display_name": "Seed",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Fixed seed for reproducible outputs.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "json_mode": {
+                "type": "bool",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": true,
+                "name": "json_mode",
+                "display_name": "JSON Mode",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Enable JSON output mode.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "BoolInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.openai_constants import OPENAI_MODEL_NAMES\nfrom langflow.base.models.model import LCModelComponent\nfrom langflow.inputs.inputs import HandleInput\nfrom langflow.io import (\n    BoolInput, DictInput, DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, MultiselectInput, SecretStrInput, StrInput, Output,\n)\nfrom langflow.schema.message import Message\n\n\nclass OpenAIModelComponent(LCModelComponent):\n    display_name = \"OpenAI\"\n    description = \"Generates text using OpenAI LLMs.\"\n    icon = \"OpenAI\"\n    name = \"OpenAIModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model_name\", display_name=\"Model Name\", options=OPENAI_MODEL_NAMES, value=\"gpt-4o-mini\"),\n        SecretStrInput(name=\"openai_api_key\", display_name=\"OpenAI API Key\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"max_tokens\", display_name=\"Max Tokens\", value=4096, advanced=True),\n        IntInput(name=\"seed\", display_name=\"Seed\", value=42, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "LLM untuk ekstraksi data terstruktur dari catatan rujukan",
+            "display_name": "LLM Ekstraksi Data",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model_name",
+              "openai_api_key",
+              "temperature",
+              "max_tokens",
+              "seed",
+              "json_mode"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "OpenAI",
+            "key": "OpenAIModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.openai.OpenAIModelComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 550
+        }
+      },
+      {
+        "id": "Prompt-PolicyValidation",
+        "type": "genericNode",
+        "position": {
+          "x": 1800,
+          "y": 200
+        },
+        "data": {
+          "id": "Prompt-PolicyValidation",
+          "type": "Prompt",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "template": {
+                "type": "prompt",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "DATA PASIEN:\n{extracted_data}\n\nAnalisis data pasien di atas. Isi format berikut:\n\nSTATUS: _____\n\nFKTP_COMPETENCY_CHECK:\n  diagnosis_cocok_fktp: _____\n  diagnosis_fktp_terkait: _____\n\nTACC_VALIDATION:\n  T_time: _____ -- Bukti: _____\n  A_age: _____ -- Bukti: _____\n  C1_complication: _____ -- Bukti: _____\n  C2_comorbidity: _____ -- Bukti: _____\n  total_tacc_terpenuhi: _____\n\nMATCHED_POLICY: _____\nMISSING_EVIDENCE: _____\nTINDAKAN_FKTP_TERDOKUMENTASI: _____ -- _____\nJUSTIFICATION: _____\nRECOMMENDATION: _____",
+                "name": "template",
+                "display_name": "Template",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "PromptInput"
+              },
+              "extracted_data": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "extracted_data",
+                "display_name": "extracted_data",
+                "advanced": false,
+                "input_types": [
+                  "Message",
+                  "Text"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.prompts.api_utils import process_prompt_template\nfrom langflow.custom.custom_component.component import Component\nfrom langflow.inputs.inputs import DefaultPromptField\nfrom langflow.io import Output, PromptInput\nfrom langflow.schema.message import Message\nfrom langflow.template.utils import update_template_values\n\n\nclass PromptComponent(Component):\n    display_name = \"Prompt\"\n    description = \"Create a prompt template with dynamic variables.\"\n    icon = \"prompts\"\n    name = \"Prompt\"\n\n    inputs = [\n        PromptInput(name=\"template\", display_name=\"Template\"),\n    ]\n    outputs = [\n        Output(display_name=\"Prompt Message\", name=\"prompt\", method=\"build_prompt\"),\n    ]\n\n    async def build_prompt(self) -> Message:\n        prompt = await Message.create(text=self.template)\n        self.status = prompt.text\n        return prompt\n"
+              }
+            },
+            "description": "Prompt validasi kebijakan TACC dan enforcement ToolGuard",
+            "display_name": "Prompt Validasi dan ToolGuard",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {
+              "template": [
+                "extracted_data"
+              ]
+            },
+            "edited": false,
+            "field_order": [
+              "template",
+              "extracted_data"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Prompt Message",
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "prompts",
+            "key": "Prompt",
+            "category": "prompts",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.prompts.prompt.PromptComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "prompt"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 600
+        }
+      },
+      {
+        "id": "OpenAIModel-PolicyEngine",
+        "type": "genericNode",
+        "position": {
+          "x": 2400,
+          "y": 200
+        },
+        "data": {
+          "id": "OpenAIModel-PolicyEngine",
+          "type": "OpenAIModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "Anda adalah validator rujukan BPJS AutoGate AI. Anda BUKAN dokter.\n\nJika data pasien kosong, jawab: STATUS: ERROR lalu berhenti.\n\nTUGAS: Analisis data pasien dan evaluasi setiap kriteria TACC.\n\nEVALUASI TACC - tulis TERPENUHI atau TIDAK_TERPENUHI:\n\nT (Time) = TERPENUHI jika SALAH SATU benar:\n  - SpO2 < 95% atau TD > 180 atau syok\n  - Sudah ditangani FKTP tanpa perbaikan\n  - Perlu intervensi spesialistik segera\n  - Perlu monitoring ICU/ICCU\n\nA (Age) = TERPENUHI jika SALAH SATU benar:\n  - Usia >= 60 tahun dengan penyakit kompleks\n  - Neonatus dengan komplikasi\n\nC1 (Complication) = TERPENUHI jika SALAH SATU benar:\n  - Diagnosis utama SENDIRI sudah merupakan kondisi berat (CHF, stroke, infark, sepsis)\n  - Ada komplikasi tambahan selain diagnosis utama\n  - Perlu prosedur spesialistik (echo, kateter, operasi)\n  - Kondisi memburuk meski sudah diterapi di FKTP\n  PENTING: Evaluasi C1 dari SELURUH data pasien (diagnosis, tanda vital, hasil penunjang), BUKAN hanya dari field \"komplikasi\".\n  CHF NYHA III-IV = komplikasi berat. AF RVR = komplikasi. Edema paru = komplikasi.\n  Jika diagnosis utama adalah penyakit berat yang tidak bisa ditangani Puskesmas -> C1 = TERPENUHI.\n\nC2 (Comorbidity) = TERPENUHI jika:\n  - Ada 2 atau lebih penyakit aktif bersamaan\n\nFKTP COMPETENCY:\n- CHF, AF, stroke, infark miokard TIDAK termasuk 144 FKTP -> diagnosis_cocok_fktp: TIDAK\n- Hipertensi TANPA komplikasi, DM TANPA komplikasi -> termasuk 144 -> YA\n\nSTATUS RUJUKAN:\n- Minimal 1 TACC TERPENUHI + tindakan terdokumentasi -> VALID\n- Semua TIDAK_TERPENUHI + masuk 144 FKTP -> BLOCKED\n- Data kurang -> MANUAL_REVIEW\n\nTINGKAT URGENSI:\n- SpO2 < 95% atau TD > 180/110 atau perlu ICU -> EMERGENSI\n- Perlu spesialis < 24 jam -> URGENT\n- Lainnya -> ELEKTIF\n\nPENTING:\n- Bukti klinis HARUS berisi angka spesifik\n- Hitung total_tacc: jumlahkan berapa yang TERPENUHI (0-4)",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "gpt-4o-mini",
+                "name": "model_name",
+                "display_name": "Model Name",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "options": [
+                  "gpt-4o",
+                  "gpt-4o-mini",
+                  "gpt-4-turbo",
+                  "gpt-3.5-turbo"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "openai_api_key": {
+                "type": "str",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "openai_api_key",
+                "display_name": "OpenAI API Key",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The OpenAI API Key.",
+                "password": true,
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "SecretStrInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "max_tokens": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 4000,
+                "name": "max_tokens",
+                "display_name": "Max Tokens",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "seed": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 42,
+                "name": "seed",
+                "display_name": "Seed",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Fixed seed for reproducible outputs.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.openai_constants import OPENAI_MODEL_NAMES\nfrom langflow.base.models.model import LCModelComponent\nfrom langflow.inputs.inputs import HandleInput\nfrom langflow.io import (\n    BoolInput, DictInput, DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, MultiselectInput, SecretStrInput, StrInput, Output,\n)\nfrom langflow.schema.message import Message\n\n\nclass OpenAIModelComponent(LCModelComponent):\n    display_name = \"OpenAI\"\n    description = \"Generates text using OpenAI LLMs.\"\n    icon = \"OpenAI\"\n    name = \"OpenAIModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model_name\", display_name=\"Model Name\", options=OPENAI_MODEL_NAMES, value=\"gpt-4o-mini\"),\n        SecretStrInput(name=\"openai_api_key\", display_name=\"OpenAI API Key\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"max_tokens\", display_name=\"Max Tokens\", value=4096, advanced=True),\n        IntInput(name=\"seed\", display_name=\"Seed\", value=42, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "LLM engine untuk validasi kebijakan TACC dan enforcement",
+            "display_name": "Policy Engine - ToolGuard LLM",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model_name",
+              "openai_api_key",
+              "temperature",
+              "max_tokens",
+              "seed"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "OpenAI",
+            "key": "OpenAIModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.openai.OpenAIModelComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 550
+        }
+      },
+      {
+        "id": "Prompt-RiskExplainability",
+        "type": "genericNode",
+        "position": {
+          "x": 3000,
+          "y": 200
+        },
+        "data": {
+          "id": "Prompt-RiskExplainability",
+          "type": "Prompt",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "template": {
+                "type": "prompt",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "HASIL VALIDASI:\n{validation_result}\n\nBuat laporan audit. PENTING: Isi Section 5 (perhitungan) TERLEBIH DAHULU, baru isi Section 1 (ringkasan).\n\nAUTOGATE AI - Laporan Validasi Rujukan BPJS\n\n[5] PERHITUNGAN SKOR RISIKO (HITUNG INI PERTAMA)\n\nLangkah 1: Hitung TACC yang TIDAK_TERPENUHI dari section 3.\nJumlah TIDAK_TERPENUHI = _____\nPenalty = _____ x 25% = _____%\n\nLangkah 2: Lihat section 4, apa nilai diagnosis_cocok_fktp?\nJawab: diagnosis_cocok_fktp = _____\nAturan: Jika YA (bisa ditangani Puskesmas, rujukan tidak perlu) -> penalty 20%.\nAturan: Jika TIDAK (tidak bisa di Puskesmas, rujukan memang perlu) -> penalty 0%.\nPenalty = _____%\n\nLangkah 3: Lihat section 6. Apakah tindakan FKTP terdokumentasi?\nJawab: _____\nAturan: Jika TIDAK terdokumentasi -> penalty 20%.\nAturan: Jika YA terdokumentasi -> penalty 0%.\nPenalty = _____%\n\nLangkah 4: TOTAL RRNS = Langkah 1 + Langkah 2 + Langkah 3\nTOTAL = _____ + _____ + _____ = _____%\nTingkat Risiko (0-20%=RENDAH, 21-60%=SEDANG, 61-100%=TINGGI): _____\nProbabilitas Fraud (0-20%=LOW, 21-60%=MEDIUM, 61-100%=HIGH): _____\n\n[1] RINGKASAN KEPUTUSAN (salin dari hasil perhitungan Section 5)\nStatus Rujukan    : _____\nTingkat Risiko    : _____\nSkor RRNS         : _____\nProbabilitas Fraud: _____\n\n[2] DATA PASIEN\nUsia              : _____\nDiagnosis Utama   : _____\nDiagnosis Sekunder: _____\nTingkat Urgensi   : _____\n\n[3] PENILAIAN KRITERIA TACC\nNo  Kriteria        Status              Bukti Klinis\n1   Time (T)        _____               _____\n2   Age (A)         _____               _____\n3   Complication    _____               _____\n4   Comorbidity     _____               _____\nTotal Terpenuhi: _____ dari 4\n\n[4] KOMPETENSI FKTP\nDiagnosis masuk 144 FKTP : _____\nDiagnosis terkait        : _____\n\n[6] TINDAKAN DI FKTP\nTerdokumentasi: _____\nDaftar:\n_____\n\n[7] DASAR KEBIJAKAN\nPeraturan yang menjadi dasar keputusan:\n_____\n\n[8] JUSTIFIKASI KLINIS\nPenjelasan klinis mengapa keputusan ini diambil berdasarkan kondisi spesifik pasien:\n_____\n\n[9] REKOMENDASI\nUntuk FKTP: _____\nUntuk Verifikator BPJS: _____\nTindak Lanjut: _____\n\nCatatan: Laporan oleh AutoGate AI untuk audit kepatuhan rujukan BPJS. Bukan alat diagnostik.\nAutoGate AI v1.0",
+                "name": "template",
+                "display_name": "Template",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "PromptInput"
+              },
+              "validation_result": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "validation_result",
+                "display_name": "validation_result",
+                "advanced": false,
+                "input_types": [
+                  "Message",
+                  "Text"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.prompts.api_utils import process_prompt_template\nfrom langflow.custom.custom_component.component import Component\nfrom langflow.inputs.inputs import DefaultPromptField\nfrom langflow.io import Output, PromptInput\nfrom langflow.schema.message import Message\nfrom langflow.template.utils import update_template_values\n\n\nclass PromptComponent(Component):\n    display_name = \"Prompt\"\n    description = \"Create a prompt template with dynamic variables.\"\n    icon = \"prompts\"\n    name = \"Prompt\"\n\n    inputs = [\n        PromptInput(name=\"template\", display_name=\"Template\"),\n    ]\n    outputs = [\n        Output(display_name=\"Prompt Message\", name=\"prompt\", method=\"build_prompt\"),\n    ]\n\n    async def build_prompt(self) -> Message:\n        prompt = await Message.create(text=self.template)\n        self.status = prompt.text\n        return prompt\n"
+              }
+            },
+            "description": "Prompt untuk risk scoring dan output eksplainabilitas",
+            "display_name": "Prompt Risk Scoring and Explainability",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {
+              "template": [
+                "validation_result"
+              ]
+            },
+            "edited": false,
+            "field_order": [
+              "template",
+              "validation_result"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Prompt Message",
+                "method": "build_prompt",
+                "name": "prompt",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "prompts",
+            "key": "Prompt",
+            "category": "prompts",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.prompts.prompt.PromptComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "prompt"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 500
+        }
+      },
+      {
+        "id": "OpenAIModel-RiskScoring",
+        "type": "genericNode",
+        "position": {
+          "x": 3600,
+          "y": 200
+        },
+        "data": {
+          "id": "OpenAIModel-RiskScoring",
+          "type": "OpenAIModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "Anda pembuat laporan audit AutoGate AI.\n\nJika input berisi \"STATUS: ERROR\", teruskan error saja.\n\nATURAN PENTING UNTUK PERHITUNGAN SKOR:\nAnda HARUS menghitung skor dengan benar. Ikuti langkah-langkah di template output.\n\nUntuk setiap komponen risiko:\n- Pertama PERIKSA kondisinya (YA atau TIDAK)\n- Baru tulis angka penalty-nya\n- Jika kondisi TIDAK terpenuhi, penalty = 0%\n- Jika kondisi terpenuhi, tulis penalty sesuai aturan\n\nRISIKO: 0-20%=RENDAH, 21-60%=SEDANG, 61-100%=TINGGI\nFRAUD: 0-20%=LOW, 21-60%=MEDIUM, 61-100%=HIGH\n\nJANGAN:\n- Mengubah istilah medis dari data asli\n- Menulis angka penalty tanpa memeriksa kondisinya\n- Menulis RENDAH/SEDANG/TINGGI yang tidak sesuai skor\n- Menambahkan catatan koreksi di akhir laporan",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "gpt-4o-mini",
+                "name": "model_name",
+                "display_name": "Model Name",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "options": [
+                  "gpt-4o",
+                  "gpt-4o-mini",
+                  "gpt-4-turbo",
+                  "gpt-3.5-turbo"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "openai_api_key": {
+                "type": "str",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "openai_api_key",
+                "display_name": "OpenAI API Key",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The OpenAI API Key.",
+                "password": true,
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "SecretStrInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "max_tokens": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 4000,
+                "name": "max_tokens",
+                "display_name": "Max Tokens",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "seed": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 42,
+                "name": "seed",
+                "display_name": "Seed",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Fixed seed for reproducible outputs.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.openai_constants import OPENAI_MODEL_NAMES\nfrom langflow.base.models.model import LCModelComponent\nfrom langflow.inputs.inputs import HandleInput\nfrom langflow.io import (\n    BoolInput, DictInput, DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, MultiselectInput, SecretStrInput, StrInput, Output,\n)\nfrom langflow.schema.message import Message\n\n\nclass OpenAIModelComponent(LCModelComponent):\n    display_name = \"OpenAI\"\n    description = \"Generates text using OpenAI LLMs.\"\n    icon = \"OpenAI\"\n    name = \"OpenAIModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model_name\", display_name=\"Model Name\", options=OPENAI_MODEL_NAMES, value=\"gpt-4o-mini\"),\n        SecretStrInput(name=\"openai_api_key\", display_name=\"OpenAI API Key\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"max_tokens\", display_name=\"Max Tokens\", value=4096, advanced=True),\n        IntInput(name=\"seed\", display_name=\"Seed\", value=42, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "LLM untuk risk scoring dan menghasilkan laporan eksplainabilitas",
+            "display_name": "Risk Scoring and Explainability LLM",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model_name",
+              "openai_api_key",
+              "temperature",
+              "max_tokens",
+              "seed"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "OpenAI",
+            "key": "OpenAIModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.openai.OpenAIModelComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 550
+        }
+      },
+      {
+        "id": "ChatOutput-FinalDecision",
+        "type": "genericNode",
+        "position": {
+          "x": 4200,
+          "y": 200
+        },
+        "data": {
+          "id": "ChatOutput-FinalDecision",
+          "type": "ChatOutput",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Text",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "should_store_message": {
+                "type": "bool",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": true,
+                "name": "should_store_message",
+                "display_name": "Store Messages",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "BoolInput"
+              },
+              "sender_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "AutoGate AI",
+                "name": "sender_name",
+                "display_name": "Sender Name",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "data_template": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "{text}",
+                "name": "data_template",
+                "display_name": "Data Template",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.io.chat import ChatComponent\nfrom langflow.inputs.inputs import BoolInput\nfrom langflow.io import MessageInput, MessageTextInput, Output\nfrom langflow.schema.message import Message\n\n\nclass ChatOutput(ChatComponent):\n    display_name = \"Chat Output\"\n    description = \"Display a chat message in the Playground.\"\n    icon = \"MessagesSquare\"\n    name = \"ChatOutput\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Text\", input_types=[\"Message\"]),\n        BoolInput(name=\"should_store_message\", display_name=\"Store Messages\", value=True, advanced=True),\n        MessageTextInput(name=\"sender_name\", display_name=\"Sender Name\", value=\"AI\", advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Message\", name=\"message\", method=\"message_response\"),\n    ]\n\n    async def message_response(self) -> Message:\n        message = Message(text=self.input_value)\n        self.status = message\n        return message\n"
+              }
+            },
+            "description": "Output keputusan final dan laporan audit AutoGate AI",
+            "display_name": "Output Keputusan Final",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "should_store_message",
+              "sender_name"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Message",
+                "method": "message_response",
+                "name": "message",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "MessagesSquare",
+            "key": "ChatOutput",
+            "category": "outputs",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.outputs.chat.ChatOutput"
+            }
+          },
+          "showNode": true,
+          "selected_output": "message"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 300
+        }
+      },
+      {
+        "id": "note-model-palette",
+        "type": "noteNode",
+        "position": {
+          "x": 400,
+          "y": 1600
+        },
+        "data": {
+          "node": {
+            "description": "",
+            "display_name": "",
+            "template": {
+              "note": "[MODEL PALETTE] - Pilih Provider LLM\n\nCara pakai:\n1. Hapus koneksi dari model saat ini (OpenAI)\n2. Drag salah satu model di bawah ke posisi LLM yang diinginkan\n3. Hubungkan input (dari Prompt) dan output (ke node berikutnya)\n4. Isi API key / konfigurasi\n\nSemua model memiliki input/output yang kompatibel.",
+              "backgroundColor": "neutral"
+            },
+            "documentation": ""
+          },
+          "type": "note",
+          "id": "note-model-palette"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 450,
+          "height": 140
+        }
+      },
+      {
+        "id": "OpenAIModel-OpenAI-Template",
+        "type": "genericNode",
+        "position": {
+          "x": 50,
+          "y": 1800
+        },
+        "data": {
+          "id": "OpenAIModel-OpenAI-Template",
+          "type": "OpenAIModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "gpt-4o-mini",
+                "name": "model_name",
+                "display_name": "Model Name",
+                "advanced": false,
+                "dynamic": false,
+                "info": "",
+                "options": [
+                  "gpt-4o",
+                  "gpt-4o-mini",
+                  "gpt-4-turbo",
+                  "gpt-3.5-turbo"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "openai_api_key": {
+                "type": "str",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "openai_api_key",
+                "display_name": "OpenAI API Key",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The OpenAI API Key.",
+                "password": true,
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "SecretStrInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "max_tokens": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 4000,
+                "name": "max_tokens",
+                "display_name": "Max Tokens",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "seed": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 42,
+                "name": "seed",
+                "display_name": "Seed",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Fixed seed for reproducible outputs.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.openai_constants import OPENAI_MODEL_NAMES\nfrom langflow.base.models.model import LCModelComponent\nfrom langflow.inputs.inputs import HandleInput\nfrom langflow.io import (\n    BoolInput, DictInput, DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, MultiselectInput, SecretStrInput, StrInput, Output,\n)\nfrom langflow.schema.message import Message\n\n\nclass OpenAIModelComponent(LCModelComponent):\n    display_name = \"OpenAI\"\n    description = \"Generates text using OpenAI LLMs.\"\n    icon = \"OpenAI\"\n    name = \"OpenAIModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model_name\", display_name=\"Model Name\", options=OPENAI_MODEL_NAMES, value=\"gpt-4o-mini\"),\n        SecretStrInput(name=\"openai_api_key\", display_name=\"OpenAI API Key\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"max_tokens\", display_name=\"Max Tokens\", value=4096, advanced=True),\n        IntInput(name=\"seed\", display_name=\"Seed\", value=42, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "OpenAI model - Template",
+            "display_name": "OpenAI (GPT) - Template",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model_name",
+              "openai_api_key",
+              "temperature",
+              "max_tokens",
+              "seed"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "OpenAI",
+            "key": "OpenAIModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.openai.OpenAIModelComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 500
+        }
+      },
+      {
+        "id": "GoogleGenerativeAI-Gemini-Template",
+        "type": "genericNode",
+        "position": {
+          "x": 500,
+          "y": 1800
+        },
+        "data": {
+          "id": "GoogleGenerativeAI-Gemini-Template",
+          "type": "GoogleGenerativeAIModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "gemini-2.0-flash",
+                "name": "model",
+                "display_name": "Model",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The name of the Google AI model to use.",
+                "options": [
+                  "gemini-2.0-flash",
+                  "gemini-2.0-flash-lite",
+                  "gemini-1.5-pro",
+                  "gemini-1.5-flash"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "google_api_key": {
+                "type": "str",
+                "required": true,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "google_api_key",
+                "display_name": "Google API Key",
+                "advanced": false,
+                "dynamic": false,
+                "info": "Google AI Studio API Key.",
+                "password": true,
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "SecretStrInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "max_output_tokens": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 4000,
+                "name": "max_output_tokens",
+                "display_name": "Max Output Tokens",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "top_p": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 1.0,
+                "name": "top_p",
+                "display_name": "Top P",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.model import LCModelComponent\nfrom langflow.io import (\n    DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, SecretStrInput, Output,\n)\n\n\nclass GoogleGenerativeAIComponent(LCModelComponent):\n    display_name = \"Google Generative AI\"\n    description = \"Generates text using Google Generative AI LLMs.\"\n    icon = \"GoogleGenerativeAI\"\n    name = \"GoogleGenerativeAIModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model\", display_name=\"Model\", value=\"gemini-2.0-flash\"),\n        SecretStrInput(name=\"google_api_key\", display_name=\"Google API Key\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"max_output_tokens\", display_name=\"Max Output Tokens\", value=4000, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "Google Gemini model - Gemini (Google AI) - Template",
+            "display_name": "Gemini (Google AI) - Template",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model",
+              "google_api_key",
+              "temperature",
+              "max_output_tokens",
+              "top_p"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "GoogleGenerativeAI",
+            "key": "GoogleGenerativeAIModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.google_generative_ai.GoogleGenerativeAIComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 500
+        }
+      },
+      {
+        "id": "OllamaModel-Ollama-Template",
+        "type": "genericNode",
+        "position": {
+          "x": 950,
+          "y": 1800
+        },
+        "data": {
+          "id": "OllamaModel-Ollama-Template",
+          "type": "OllamaModel",
+          "node": {
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "",
+                "name": "input_value",
+                "display_name": "Input",
+                "advanced": false,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "The input message to the model.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "system_message": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": true,
+                "value": "",
+                "name": "system_message",
+                "display_name": "System Message",
+                "advanced": true,
+                "input_types": [
+                  "Message"
+                ],
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MultilineInput"
+              },
+              "model_name": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": true,
+                "show": true,
+                "multiline": false,
+                "value": "llama3.1",
+                "name": "model_name",
+                "display_name": "Model Name",
+                "advanced": false,
+                "dynamic": false,
+                "info": "The name of the Ollama model to use.",
+                "options": [
+                  "llama3.1",
+                  "llama3.2",
+                  "gemma2",
+                  "mistral",
+                  "qwen2.5",
+                  "phi3",
+                  "deepseek-r1"
+                ],
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "DropdownInput"
+              },
+              "base_url": {
+                "type": "str",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": "http://localhost:11434",
+                "name": "base_url",
+                "display_name": "Base URL",
+                "advanced": false,
+                "dynamic": false,
+                "info": "Ollama server URL.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "MessageTextInput"
+              },
+              "temperature": {
+                "type": "float",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 0.0,
+                "name": "temperature",
+                "display_name": "Temperature",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Controls randomness. 0 = deterministic.",
+                "range_spec": {
+                  "min": 0,
+                  "max": 2,
+                  "step": 0.1
+                },
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "FloatInput"
+              },
+              "num_predict": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 4000,
+                "name": "num_predict",
+                "display_name": "Max Tokens (num_predict)",
+                "advanced": true,
+                "dynamic": false,
+                "info": "",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "seed": {
+                "type": "int",
+                "required": false,
+                "placeholder": "",
+                "list": false,
+                "show": true,
+                "multiline": false,
+                "value": 42,
+                "name": "seed",
+                "display_name": "Seed",
+                "advanced": true,
+                "dynamic": false,
+                "info": "Fixed seed for reproducible outputs.",
+                "load_from_db": false,
+                "title_case": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "list_add_label": "Add More",
+                "tool_mode": false,
+                "_input_type": "IntInput"
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from langflow.base.models.model import LCModelComponent\nfrom langflow.io import (\n    DropdownInput, FloatInput, IntInput,\n    MessageInput, MessageTextInput, Output,\n)\n\n\nclass OllamaModelComponent(LCModelComponent):\n    display_name = \"Ollama\"\n    description = \"Generates text using Ollama local LLMs.\"\n    icon = \"Ollama\"\n    name = \"OllamaModel\"\n\n    inputs = [\n        MessageInput(name=\"input_value\", display_name=\"Input\"),\n        MessageTextInput(name=\"system_message\", display_name=\"System Message\", advanced=True),\n        DropdownInput(name=\"model_name\", display_name=\"Model Name\", value=\"llama3.1\"),\n        MessageTextInput(name=\"base_url\", display_name=\"Base URL\", value=\"http://localhost:11434\"),\n        FloatInput(name=\"temperature\", display_name=\"Temperature\", value=0.0, advanced=True),\n        IntInput(name=\"num_predict\", display_name=\"Max Tokens\", value=4000, advanced=True),\n        IntInput(name=\"seed\", display_name=\"Seed\", value=42, advanced=True),\n    ]\n    outputs = [\n        Output(display_name=\"Text\", name=\"text_output\", method=\"text_response\"),\n        Output(display_name=\"Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n"
+              }
+            },
+            "description": "Ollama local model - Ollama (Local) - Template",
+            "display_name": "Ollama (Local) - Template",
+            "documentation": "",
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "system_message",
+              "model_name",
+              "base_url",
+              "temperature",
+              "num_predict",
+              "seed"
+            ],
+            "frozen": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "cache": true,
+                "display_name": "Text",
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              },
+              {
+                "cache": true,
+                "display_name": "Model",
+                "method": "build_model",
+                "name": "model_output",
+                "selected": "LanguageModel",
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__",
+                "allows_loop": false,
+                "group_outputs": false,
+                "tool_mode": false
+              }
+            ],
+            "pinned": false,
+            "legacy": false,
+            "lf_version": "1.9.2",
+            "icon": "Ollama",
+            "key": "OllamaModel",
+            "category": "models",
+            "minimized": false,
+            "metadata": {
+              "code_hash": "",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "langflow",
+                    "version": null
+                  }
+                ],
+                "total_dependencies": 1
+              },
+              "module": "langflow.components.models.ollama.OllamaModelComponent"
+            }
+          },
+          "showNode": true,
+          "selected_output": "text_output"
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 384,
+          "height": 500
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "reactflow__edge-TextInput-ReferralInput{œdataTypeœ:œTextInputœ,œidœ:œTextInput-ReferralInputœ,œnameœ:œtextœ,œoutput_typesœ:[œMessageœ]}-Prompt-DataExtraction{œfieldNameœ:œreferral_textœ,œidœ:œPrompt-DataExtractionœ,œinputTypesœ:[œMessageœ,œTextœ],œtypeœ:œstrœ}",
+        "source": "TextInput-ReferralInput",
+        "target": "Prompt-DataExtraction",
+        "sourceHandle": "{œdataTypeœ: œTextInputœ, œidœ: œTextInput-ReferralInputœ, œnameœ: œtextœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œreferral_textœ, œidœ: œPrompt-DataExtractionœ, œinputTypesœ: [œMessageœ, œTextœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "TextInput",
+            "id": "TextInput-ReferralInput",
+            "name": "text",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "referral_text",
+            "id": "Prompt-DataExtraction",
+            "inputTypes": [
+              "Message",
+              "Text"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-Prompt-DataExtraction{œdataTypeœ:œPromptœ,œidœ:œPrompt-DataExtractionœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-OpenAIModel-ExtractionLLM{œfieldNameœ:œinput_valueœ,œidœ:œOpenAIModel-ExtractionLLMœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "Prompt-DataExtraction",
+        "target": "OpenAIModel-ExtractionLLM",
+        "sourceHandle": "{œdataTypeœ: œPromptœ, œidœ: œPrompt-DataExtractionœ, œnameœ: œpromptœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œOpenAIModel-ExtractionLLMœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt",
+            "id": "Prompt-DataExtraction",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "OpenAIModel-ExtractionLLM",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-OpenAIModel-ExtractionLLM{œdataTypeœ:œOpenAIModelœ,œidœ:œOpenAIModel-ExtractionLLMœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-Prompt-PolicyValidation{œfieldNameœ:œextracted_dataœ,œidœ:œPrompt-PolicyValidationœ,œinputTypesœ:[œMessageœ,œTextœ],œtypeœ:œstrœ}",
+        "source": "OpenAIModel-ExtractionLLM",
+        "target": "Prompt-PolicyValidation",
+        "sourceHandle": "{œdataTypeœ: œOpenAIModelœ, œidœ: œOpenAIModel-ExtractionLLMœ, œnameœ: œtext_outputœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œextracted_dataœ, œidœ: œPrompt-PolicyValidationœ, œinputTypesœ: [œMessageœ, œTextœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "OpenAIModel",
+            "id": "OpenAIModel-ExtractionLLM",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "extracted_data",
+            "id": "Prompt-PolicyValidation",
+            "inputTypes": [
+              "Message",
+              "Text"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-Prompt-PolicyValidation{œdataTypeœ:œPromptœ,œidœ:œPrompt-PolicyValidationœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-OpenAIModel-PolicyEngine{œfieldNameœ:œinput_valueœ,œidœ:œOpenAIModel-PolicyEngineœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "Prompt-PolicyValidation",
+        "target": "OpenAIModel-PolicyEngine",
+        "sourceHandle": "{œdataTypeœ: œPromptœ, œidœ: œPrompt-PolicyValidationœ, œnameœ: œpromptœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œOpenAIModel-PolicyEngineœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt",
+            "id": "Prompt-PolicyValidation",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "OpenAIModel-PolicyEngine",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-OpenAIModel-PolicyEngine{œdataTypeœ:œOpenAIModelœ,œidœ:œOpenAIModel-PolicyEngineœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-Prompt-RiskExplainability{œfieldNameœ:œvalidation_resultœ,œidœ:œPrompt-RiskExplainabilityœ,œinputTypesœ:[œMessageœ,œTextœ],œtypeœ:œstrœ}",
+        "source": "OpenAIModel-PolicyEngine",
+        "target": "Prompt-RiskExplainability",
+        "sourceHandle": "{œdataTypeœ: œOpenAIModelœ, œidœ: œOpenAIModel-PolicyEngineœ, œnameœ: œtext_outputœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œvalidation_resultœ, œidœ: œPrompt-RiskExplainabilityœ, œinputTypesœ: [œMessageœ, œTextœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "OpenAIModel",
+            "id": "OpenAIModel-PolicyEngine",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "validation_result",
+            "id": "Prompt-RiskExplainability",
+            "inputTypes": [
+              "Message",
+              "Text"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-Prompt-RiskExplainability{œdataTypeœ:œPromptœ,œidœ:œPrompt-RiskExplainabilityœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-OpenAIModel-RiskScoring{œfieldNameœ:œinput_valueœ,œidœ:œOpenAIModel-RiskScoringœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "Prompt-RiskExplainability",
+        "target": "OpenAIModel-RiskScoring",
+        "sourceHandle": "{œdataTypeœ: œPromptœ, œidœ: œPrompt-RiskExplainabilityœ, œnameœ: œpromptœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œOpenAIModel-RiskScoringœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt",
+            "id": "Prompt-RiskExplainability",
+            "name": "prompt",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "OpenAIModel-RiskScoring",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      },
+      {
+        "id": "reactflow__edge-OpenAIModel-RiskScoring{œdataTypeœ:œOpenAIModelœ,œidœ:œOpenAIModel-RiskScoringœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-ChatOutput-FinalDecision{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-FinalDecisionœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "OpenAIModel-RiskScoring",
+        "target": "ChatOutput-FinalDecision",
+        "sourceHandle": "{œdataTypeœ: œOpenAIModelœ, œidœ: œOpenAIModel-RiskScoringœ, œnameœ: œtext_outputœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œChatOutput-FinalDecisionœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "data": {
+          "sourceHandle": {
+            "dataType": "OpenAIModel",
+            "id": "OpenAIModel-RiskScoring",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "ChatOutput-FinalDecision",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "animated": false,
+        "className": "",
+        "selected": false
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.4
+    }
+  },
+  "description": "AutoGate AI - Deterministic Policy Adherence and Referral Copilot for Indonesian BPJS Healthcare System. Validates doctor referrals against TACC criteria (Time, Age, Complication, Comorbidity) using multi-stage LLM pipeline with structured extraction, policy matching, ToolGuard enforcement, risk scoring, and explainable audit-ready output.",
+  "endpoint_name": "autogate-ai",
+  "is_component": false,
+  "last_tested_version": "1.9.2",
+  "name": "AutoGate AI - AI-Powered BPJS Referral Copilot (OpenAI)"
+}

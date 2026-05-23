@@ -1,0 +1,25 @@
+# Langflow workflow exports
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp files
+fix_langflow.py
+fix_prompts.py
+*.tmp
